@@ -52,6 +52,10 @@ class Environment {
 		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		error_log( sprintf( 'Environment changed from %s to %s.', $last_known, $current ) );
 
+		// The change is only handled once, on whichever request comes first, and
+		// WordPress only loads deactivate_plugins() by itself in wp-admin.
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
 		do_action( 'environment_changed', $current, $last_known );
 		update_option( 'last_known_environment', $current );
 	}
@@ -79,7 +83,7 @@ class Environment {
 			)
 		);
 
-		if ( ! empty( $plugins ) && function_exists( 'deactivate_plugins' ) ) {
+		if ( ! empty( $plugins ) ) {
 			deactivate_plugins( $plugins );
 		}
 	}
