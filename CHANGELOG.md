@@ -1,5 +1,13 @@
 # Changelog
 
+### 5.0.2 (2026-12-28)
+
+#### Bug Fixes
+
+- environment: deactivate mail plugins on a front-end request too (0119a73)
+
+### v5.0.1 (2026-09-23)
+
 ## v5.0.0 (2026-09-23)
 
 #### Features
@@ -242,4 +250,3 @@
 
 - Fixed the license. 🔧 (3ea6714)
 - Initial commit 🎉 (15084e2)
-
